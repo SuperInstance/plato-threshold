@@ -31,10 +31,20 @@ fn main() {
             let result = adaptive.check(*v);
             println!(
                 "Value {}: range=[{:.2}, {:.2}], in_range={}, distance={:.2}, confidence={:.2}",
-                v, range.min, range.max, result.within_range, result.distance_from_range, result.confidence
+                v,
+                range.min,
+                range.max,
+                result.within_range,
+                result.distance_from_range,
+                result.confidence
             );
         } else {
-            println!("Value {}: warming up ({}/{})", v, adaptive.history.len(), adaptive.config.warmup_samples);
+            println!(
+                "Value {}: warming up ({}/{})",
+                v,
+                adaptive.history.len(),
+                adaptive.config.warmup_samples
+            );
         }
     }
 }

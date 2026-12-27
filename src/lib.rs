@@ -1,3 +1,4 @@
+#![doc = include_str!("../README.md")]
 use serde::{Deserialize, Serialize};
 
 /// A min/max range for thresholds.
@@ -126,7 +127,12 @@ impl AdaptiveThreshold {
             return ThresholdRange::new(f64::NEG_INFINITY, f64::INFINITY);
         }
 
-        let data: Vec<f64> = self.history.iter().copied().filter(|v| !v.is_nan()).collect();
+        let data: Vec<f64> = self
+            .history
+            .iter()
+            .copied()
+            .filter(|v| !v.is_nan())
+            .collect();
         if data.is_empty() {
             return ThresholdRange::new(f64::NEG_INFINITY, f64::INFINITY);
         }
@@ -254,8 +260,7 @@ fn compute_std_dev(data: &[f64], mean: f64) -> f64 {
     if data.is_empty() {
         return 0.0;
     }
-    let variance: f64 =
-        data.iter().map(|v| (v - mean).powi(2)).sum::<f64>() / data.len() as f64;
+    let variance: f64 = data.iter().map(|v| (v - mean).powi(2)).sum::<f64>() / data.len() as f64;
     variance.sqrt()
 }
 
@@ -524,7 +529,7 @@ mod tests {
         at.update(f64::NAN);
         at.update(f64::NAN);
         assert!(!at.is_warmed_up()); // NaN samples don't count toward history for warmup... actually they do get pushed
-        // Let's just check NaN check
+                                     // Let's just check NaN check
         let r = at.check(f64::NAN);
         assert!(!r.within_range);
     }
